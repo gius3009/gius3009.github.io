@@ -35,5 +35,5 @@ function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let m
  return{name:nome,async presence(p){const q={...mia,...p};for(const k in q)if(q[k]===null||q[k]===undefined)delete q[k];mia=q;io_.presence=mia;io_.updatedAt=Date.now();sporco=true;lista=null},peers(){return lista??=[io_,...[...P.values()].map(v=>v.o)]},onPeers:()=>()=>{},connected:()=>su()||[...L.values()].some(l=>l.dc?.readyState=='open'),onConnection(f){cc.add(f);return()=>cc.delete(f)},emit:async()=>{},on:()=>()=>{},async leave(){addio()},diretti:()=>[...L.values()].filter(l=>l.dc?.readyState=='open').length}}
 const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
 const pronta=new Promise(r=>{const t=Date.now(),k=setInterval(()=>{if(su()){clearInterval(k);r(lobby)}else if(Date.now()-t>25000){clearInterval(k);r(null)}},100)});
-window.claude={use:async n=>n=='room'?pronta:null};window.SITO=true;
+window.claude={use:async n=>n=='room'?pronta:null};window.SITO=true;window.dadaVia=()=>{for(const t of stz.keys())manda(t,{p:io,x:1})};
 })();

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Dada Kart</title>
+<meta name="claude:search" content="Dada Kart: gioco 3D di corse con i kart ambientato in una Bari notturna, nera e piovosa, da soli, online fino a 10, o su uno schermo grande con i telefoni come joystick. Si sceglie uno dei 26 piloti e si corrono tornei in coppe da 4 gare con derapate, turbo, scorciatoia contromano e oggetti baresi, da tastiera o touch. Kart racing game.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Barlow+Condensed:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--sangue:#b3121d;--osso:#d8d6cc;--nero:#060607}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nero);color:var(--osso);font:500 18px/1.3 "Barlow Condensed",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.big,.go{font-weight:700}
+#velo{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 52%,#000c 115%)}
+/* menu */
+#menu{position:fixed;inset:0;display:grid;grid-template:auto 1fr auto/1fr min(440px,48vw);gap:0 20px;padding:clamp(10px,3vh,30px) clamp(16px,4vw,52px)}
+#menu h1{margin:0;font:700 clamp(46px,14vh,116px)/.85 UnifrakturCook,Georgia,serif;color:var(--osso)}
+#menu .sub{margin:.5em 0 0;color:#a9a8a2;max-width:26ch}
+#scelta{grid-area:1/2/3/3;display:flex;flex-direction:column;gap:8px;justify-content:flex-start}
+#who{background:var(--osso);color:#000;border:7px solid #000;outline:1px solid var(--osso);padding:7px 16px;text-align:center;font-family:Georgia,serif}
+#who b{display:block;font-size:25px;line-height:1.1}#who i{font-size:15px}
+.st{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;gap:3px 8px;font:500 15px/1 "Barlow Condensed",Arial;margin-top:5px;align-items:center}
+.st u{height:5px;background:#aaa89d;display:block}.st u::before{content:"";display:block;height:100%;width:var(--v);background:#000}
+#griglia{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;overflow:auto;touch-action:pan-y;align-content:start}
+#griglia button{aspect-ratio:1;background:#1a1b1e url(./volti.webp) 0 0/700% 400%;filter:grayscale(1) brightness(.75);border:2px solid #0000}
+#griglia .on{filter:none;border-color:var(--sangue)}
+.foot{grid-area:3/1/4/3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding-top:8px}
+.foot p{margin:0;font-size:16px;max-width:58ch;text-shadow:0 0 5px #000,0 0 5px #000}
+.go{background:var(--sangue);color:#fff;font-size:clamp(24px,7vh,38px);line-height:1;padding:14px 30px;flex:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--nero);font:700 40px UnifrakturCook,Georgia,serif}
+/* hud */
+#hud{position:fixed;inset:0;pointer-events:none}
+#pos{position:absolute;left:18px;bottom:8px;font-size:clamp(60px,17vh,120px);line-height:.9;color:var(--osso);text-shadow:0 2px 8px #000}
+#pos small{font-size:.35em}
+#lap{position:absolute;left:18px;top:10px;font-size:25px;line-height:1.05;text-shadow:0 1px 4px #000}
+#lap span{display:block;font-size:19px;font-weight:500}
+#map{position:absolute;right:62px;top:6px;width:clamp(128px,34vh,210px);aspect-ratio:1}
+#slot{position:absolute;left:50%;top:10px;translate:-50%;width:80px;height:80px;background:#000b;border:2px solid var(--osso)}
+#slot svg,#bItem svg{width:100%;height:100%;display:block;filter:saturate(.55)}
+#zona{position:absolute;left:18px;top:62px;font-size:19px;color:#b9b8b0;text-shadow:0 1px 4px #000}#zona.rosso{color:#ff4450;font-weight:700}
+#msg{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 clamp(44px,15vh,120px)/1 UnifrakturCook,Georgia,serif;color:#fff;text-shadow:0 0 14px #000,0 3px 4px #000}
+#toast{position:absolute;left:0;right:0;top:98px;text-align:center;font-weight:700;text-shadow:0 0 5px #000,0 0 5px #000}
+#pause{position:absolute;right:10px;top:10px;width:46px;height:46px;background:#000b;pointer-events:auto;font-weight:700}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;background:#000c;padding:12px}
+#card canvas{height:min(88vh,560px);max-width:56vw;object-fit:contain}
+#card div{max-width:300px}#card h2{margin:0 0 8px;font:700 38px/1 UnifrakturCook,Georgia,serif}#card p{margin:0 0 8px}#card em{font-style:normal;color:#ff4450;font-weight:700}
+#splat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+#touch{position:absolute;inset:0}
+#pad{position:absolute;left:0;top:25%;bottom:0;width:46%;pointer-events:auto}
+#knob{position:absolute;width:124px;height:58px;border:2px solid #d8d6cc88;border-radius:29px;translate:-50% -50%;left:36%;top:62%}
+#knob::after{content:"";position:absolute;left:calc(50% + var(--x,0px));top:50%;width:48px;height:48px;border-radius:50%;background:var(--osso);translate:-50% -50%}
+#touch,#touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#touch button{position:absolute;pointer-events:auto;border-radius:50%;background:#000a;border:2px solid var(--osso);font-weight:700;font-size:17px;touch-action:none}
+#touch button:active{background:#fff5}
+#bGas{right:16px;bottom:16px;width:112px;height:112px;background:#b3121dcc!important;font-size:25px!important}
+#bDrift{right:132px;bottom:12px;width:104px;height:104px;line-height:1}#bDrift small{display:block;font-size:13px}#touch .on{background:#fff5!important}
+#bItem{right:106px;bottom:124px;width:78px;height:78px;padding:8px}
+#bBrake{right:20px;bottom:140px;width:62px;height:62px;font-size:14px!important}
+body.touch #pos{bottom:auto;top:86px;font-size:52px}
+#end{position:fixed;inset:0;display:grid;place-items:center;background:#000c;overflow:auto;touch-action:pan-y}
+#end>div{width:min(460px,92vw);padding:14px}
+#end h2{margin:0 0 8px;font:700 40px/1 UnifrakturCook,Georgia,serif}
+#end ol{list-style:none;margin:0 0 14px;padding:0}
+#end li{display:flex;gap:10px;padding:2px 8px;font-variant-numeric:tabular-nums}
+#end li span:nth-child(2){flex:1}#end li.me{background:var(--osso);color:#000;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row .go{font-size:21px}.row #home{background:#2a2b2f}
+#rot{position:fixed;left:0;right:0;bottom:0;background:var(--sangue);color:#fff;padding:6px;text-align:center;font-weight:700;display:none}
+@media(orientation:portrait) and (max-width:760px){#rot{display:block}#menu{grid-template:auto 1fr auto auto/1fr;padding-bottom:44px}#scelta{grid-area:3/1}#menu h1{font-size:20vw}#griglia{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62px;touch-action:pan-x}.foot{grid-area:4/1;flex-direction:column;align-items:center}.foot p{text-align:center;font-size:15px}#touch button{margin-bottom:38px}#slot{left:42%;width:60px;height:60px;top:70px}#toast{top:140px}#card{flex-direction:column}#card canvas{max-width:90vw;height:auto}}
+@media(max-height:480px){#who{padding:3px 12px;border-width:5px}#who b{font-size:20px}#who i{font-size:13px}#griglia{grid-template-columns:repeat(9,1fr)}.foot p{font-size:14px}#slot{width:64px;height:64px}#toast{top:80px}#menu .sub{font-size:15px}}
+.sec{background:#2a2b2f}
+#menu .tit .go{margin-top:12px;font-size:20px;padding:10px 16px}
+.foot{flex-wrap:wrap}.bot{display:flex;gap:8px}.bot .go{font-size:clamp(19px,5.4vh,28px);padding:12px 18px}
+.opz{display:flex;gap:12px;align-items:end}label{display:grid;gap:2px;font-size:15px;color:#b9b8b0}
+input,select{font:500 18px "Barlow Condensed",Arial;color:var(--osso);background:#141518;border:1px solid #6b6a66;border-radius:0;padding:7px 9px;height:44px;width:130px;user-select:text;-webkit-user-select:text}select{width:84px}#coppa{width:150px}#pista{width:166px}.opz{flex-wrap:wrap}
+input:focus-visible,select:focus-visible{outline:3px solid #fff}
+#online,#guasto{position:fixed;inset:0;display:grid;place-items:center;background:#000d;overflow:auto;touch-action:pan-y;z-index:3}
+#online>div,#guasto>div{width:min(470px,94vw);padding:14px}#online h2,#guasto h2{margin:0 0 8px;font:700 40px/1 UnifrakturCook,Georgia,serif}
+#online p{margin:6px 0}#online .go{font-size:21px;padding:11px 18px}#online .row{margin:8px 0;align-items:center}
+#oCod{display:block;font-size:54px;line-height:1;letter-spacing:.12em}#oIn{text-transform:uppercase;width:110px}
+#oGente{list-style:none;margin:8px 0;padding:0}#oGente li{display:flex;gap:10px;padding:3px 8px}#oGente span:nth-child(2){flex:1;color:#a9a8a2}#oGente .me{background:var(--osso);color:#000}#oGente .me span{color:#000}
+.stz{display:block;width:100%;text-align:left;background:#1a1b1e;border:1px solid #6b6a66;padding:11px;margin:5px 0;min-height:44px}.testo{background:none;text-decoration:underline;min-height:44px;padding:0 8px}
+.go:disabled{opacity:.45}.osm{color:#8d8c86;font-size:14px;margin-left:auto}.nota{color:#a9a8a2;font-size:16px}
+.mus{display:flex;gap:6px;align-items:center}.mus label{display:block;cursor:pointer;font-size:16px;line-height:44px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mus input{position:absolute;width:1px;height:1px;opacity:0;padding:0}
+#titolo{position:fixed;left:5vw;bottom:9vh;font:700 clamp(30px,7vh,64px)/1 UnifrakturCook,Georgia,serif;text-shadow:0 0 12px #000,0 2px 4px #000;pointer-events:none}
+#viste{position:fixed;inset:0;pointer-events:none}.rq{position:absolute;overflow:hidden;border:1px solid #000}.rq>*{position:absolute;text-shadow:0 1px 5px #000;font-style:normal;text-decoration:none}
+.rq .inkq{inset:0;width:100%;height:100%;transition:opacity .4s}.rq b{left:12px;bottom:4px;font-size:clamp(38px,9vh,84px);line-height:1}.rq i{left:12px;top:8px;font-size:24px;font-weight:700}.rq em{left:12px;top:36px;font-size:19px;color:#c9c8c0;white-space:pre}.rq s{right:12px;top:10px;width:64px;height:64px;background:#000a;border:1px solid var(--osso)}.rq s svg{width:100%;height:100%}.rq u{left:0;right:0;top:24%;text-align:center;font-size:clamp(20px,4vh,34px);font-weight:700}
+.scr #hud>*{visibility:hidden}.scr #hud #msg,.scr #hud #pause{visibility:visible}.scr #hud #map{visibility:visible;left:50%;right:auto;top:auto;bottom:4px;translate:-50%;width:15vh}
+#padT{display:none;position:fixed;left:0;right:0;top:32%;text-align:center;font-size:21px;pointer-events:none;z-index:1}.pad #padT{display:block}.pad #c,.pad #velo{visibility:hidden}.pad #map,.pad #toast,.pad #zona,.pad #msg{display:none}
+#oDentro.sch #oCod{font-size:110px}#oDentro.sch{text-align:center}#oDentro.sch .row{justify-content:center}
+#carico{position:fixed;inset:0;display:grid;place-items:center;background:var(--nero);font:700 40px UnifrakturCook,Georgia,serif;z-index:2}
+#slot2{position:absolute;left:calc(50% + 48px);top:10px;width:46px;height:46px;background:#000b;border:1px solid #8a8982}#slot2 svg{width:100%;height:100%;filter:saturate(.55)}
+#mon{position:absolute;left:calc(50% - 48px);translate:-100%;top:14px;font-weight:700;font-size:22px;color:#e0b85a;text-shadow:0 1px 4px #000;white-space:nowrap}
+#rete{position:absolute;left:0;right:0;top:124px;text-align:center;color:#ff8a8f}
+#ink{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+#end li.um{color:#fff;font-weight:700}#end li span:nth-child(3){color:#8d8c86}#end li.me span{color:#000}#end p{margin:0 0 8px}
+@media(max-height:480px){#menu h1{font-size:44px}#menu .sub{font-size:14px;max-width:30ch}#slot2{width:38px;height:38px;left:calc(50% + 38px)}#mon{left:calc(50% - 40px);font-size:19px}.foot p{max-width:44vw;font-size:13px;line-height:1.15}#griglia button{aspect-ratio:1.25}input,select{height:40px}#card h2{font-size:28px}#card p{font-size:15px;margin-bottom:4px}#end li{font-size:15px;padding:0 8px}#end h2{font-size:28px}}
+@media(orientation:portrait) and (max-width:760px){.foot p{display:none}.bot,.opz{justify-content:center;width:100%}#menu .sub{max-width:none}#mon{top:80px;left:18px;translate:none;top:140px}#slot2{top:70px;left:calc(42% + 36px);width:36px;height:36px}}
+body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%,#0008 100%)}@media(max-height:480px){.mus label{max-width:96px;font-size:14px}.mus .testo{font-size:14px;padding:0 5px}.bot .go{font-size:18px;padding:10px 14px}.foot{flex-wrap:wrap;gap:6px 14px}}
+#avv{position:fixed;left:50%;translate:-50%;bottom:14px;z-index:6;background:var(--osso);color:#000;font-weight:700;padding:9px 16px;max-width:90vw;text-align:center}
+#fs2{position:absolute;right:10px;top:64px;width:46px;height:46px;background:#000b;pointer-events:auto;display:grid;place-items:center;padding:0}.scr #hud #fs2{visibility:visible}
+#slot{width:88px!important;height:88px!important;border-width:3px!important}#slot2{left:calc(50% + 52px)!important;top:10px!important;width:62px!important;height:62px!important;border:2px solid var(--osso)!important}#slot2::before{content:"dopo";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}#mon{left:calc(50% - 54px)!important}
+@media(max-height:480px){#slot{width:72px!important;height:72px!important}#slot2{left:calc(50% + 44px)!important;width:54px!important;height:54px!important}#mon{left:calc(50% - 46px)!important}}
+.rq s.due{right:84px;width:48px;height:48px}
+#nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
+#qr img{width:min(230px,34vh);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:110px;border-width:5px}</style>
+<script>window.VERSIONE='v6a87fc85'</script><script src="./collegamento.js?v=v6a87fc85"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<canvas id="c"></canvas><div id="velo"></div>
+<div id="menu">
+ <div class="tit"><h1>Dada Kart</h1><p class="sub" id="stat"></p><button class="go sec" id="cont" hidden></button></div>
+ <div id="scelta"><div id="who"></div><div id="griglia"></div></div>
+ <div class="foot"><p id="help"></p>
+  <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><label>Coppa <select id="coppa"></select></label><label>Pista singola <select id="pista"></select></label><label>Cilindrata <select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select></label><label>Avversari <select id="bot"><option value="0">Misti</option><option value="1">Facili</option><option value="2">Normali</option><option value="3">Difficili</option><option value="4">Bastardi</option></select></label><label>Gas <select id="gasA"><option value="0">Mano</option><option value="1">Auto</option></select></label></div>
+  <div class="mus"><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button><button class="testo" id="musO">Spegni</button><button class="testo" id="fs">Tutto schermo</button></div>
+  <div class="bot"><button class="go sec" id="gVeloce">Gara singola</button><button class="go sec" id="gTorneo">Torneo</button><button class="go" id="gOnline">Online</button></div></div>
+</div>
+<div id="carico" hidden></div>
+<div id="online" hidden><div>
+ <h2>Online</h2>
+ <div id="oFuori"><label>Nome <input id="nick2" maxlength="14" autocomplete="off" placeholder="il tuo"></label>
+  <div class="row"><button class="go" id="oCrea">Crea stanza</button><button class="go sec" id="oSchermo">Usa questo PC come schermo</button></div><p class="nota">Ognuno sul suo dispositivo, oppure gara sullo schermo grande e telefoni come joystick.</p>
+  <div id="oStanze"></div>
+  <div class="row"><input id="oIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Codice" aria-label="Codice stanza"><button class="go sec" id="oEntra">Entra</button></div></div>
+ <div id="oDentro" hidden><p>Codice stanza</p><b id="oCod"></b><div id="qr"></div><ol id="oGente"></ol><p id="oAtt"></p><div class="row"><button class="go" id="oVia">Inizia torneo</button><button class="go sec" id="oEsci">Esci dalla stanza</button></div></div>
+ <p id="oMsg"></p>
+ <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
+</div></div>
+<div id="guasto" hidden><div><h2>Si è rotto qualcosa</h2><p>La gara è salvata: ricarica e riprendi da dove eri.</p><p id="gTxt"></p><button class="go" id="gRic">Ricarica</button></div></div>
+<div id="viste" hidden></div><div id="titolo" hidden></div><div id="padT"></div>
+<div id="load">Dada sta arrivando</div>
+<div id="hud" hidden>
+ <svg id="splat" viewBox="0 0 100 60" preserveAspectRatio="none" style="opacity:0"></svg>
+ <svg id="ink" viewBox="0 0 100 60" preserveAspectRatio="none" style="opacity:0"></svg>
+ <div id="lap" class="big"></div><div id="slot"></div><div id="slot2"></div><div id="mon"></div><div id="rete"></div><canvas id="map" width="240" height="240"></canvas>
+ <div id="pos" class="big"></div><div id="msg" class="big"></div><div id="toast"></div><div id="zona"></div>
+ <div id="touch" hidden><div id="pad"><div id="knob"></div></div>
+  <button id="bBrake">FRENO</button><button id="bItem" aria-label="Usa oggetto"></button><button id="bDrift">DERAPA<small>+ gas</small></button><button id="bGas">GAS</button></div>
+ <div id="card" hidden><canvas id="bigmap" width="624" height="624"></canvas><div><h2 id="cT"></h2><p>Segui le <em>frecce rosse</em>: stanno sempre sul lato esterno della curva.</p><p>Al bivio col cartello rosso si va <em>contromano</em>: <span id="cB"></span>. Più corta, ma con le macchine in faccia.</p><p>Gas quando compare il <em>2</em>: partenza col turbo.</p></div></div>
+ <button id="fs2" aria-label="Tutto schermo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button><button id="pause" aria-label="Pausa">II</button>
+</div>
+<div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
+<div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
+<div id="avv" hidden></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
+<script type="module" src="./app.js?v=v6a87fc85"></script>
+</body></html>
