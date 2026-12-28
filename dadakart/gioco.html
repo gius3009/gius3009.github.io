@@ -105,6 +105,8 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 #oGente li{align-items:center}#oGente li span{flex:1 1 0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}#oGente li span:nth-of-type(1){font-weight:700;color:inherit}#oGente li span:last-child{flex:none!important}.scr #hud #pause,.scr #hud #fs2{top:auto;bottom:8px}.scr #hud #fs2{right:62px}#oGente u{width:44px;height:44px;flex:none;background:#1a1b1e url(./volti.webp) 0 0/700% 400%}#oGente li.ok{outline:2px solid #1fe06a}#oGente li.ok span:last-child{color:#1fe06a;font-weight:700}
 .solo-lob{display:none!important}.lob .solo-lob{display:block!important}.lob #gTorneo,.lob #gOnline,.lob .mus,.lob #help,.lob #cont{display:none!important}.ok#gPronto,.ok#padP{background:#12803c}#padP{position:fixed;left:50%;translate:-50%;top:46%;z-index:4;font-size:34px;padding:18px 44px}
 @media(max-width:760px){.rc{grid-template-columns:1fr}.rp{grid-template-columns:repeat(2,1fr)}#online.largo #oDentro{grid-template-columns:1fr}#online.largo #oSet{grid-column:1;grid-row:auto}.cop div{display:none}}
+#voto{position:fixed;left:50%;translate:-50%;bottom:16px;z-index:5;display:flex;gap:10px;align-items:center;background:#000d;padding:9px 12px;max-width:96vw}#voto b{font-size:19px;line-height:1.1}#voto .go{font-size:20px;padding:11px 16px;background:#2a2b2f}#vSi.ok{background:#12803c!important}#vNo.ok{background:#b3121d!important}#end #voto{position:static;translate:none;margin:0 0 10px;max-width:none;justify-content:space-between}
+.pis em{display:block;font-style:normal;font-size:14px;color:#b9b8b0}
 #avv{position:fixed;left:50%;translate:-50%;bottom:14px;z-index:6;background:var(--osso);color:#000;font-weight:700;padding:9px 16px;max-width:90vw;text-align:center}
 #fs2{position:absolute;right:10px;top:64px;width:46px;height:46px;background:#000b;pointer-events:auto;display:grid;place-items:center;padding:0}.scr #hud #fs2{visibility:visible}
 #slot{width:88px!important;height:88px!important;border-width:3px!important}#slot2{left:calc(50% + 52px)!important;top:10px!important;width:62px!important;height:62px!important;border:2px solid var(--osso)!important}#slot2::before{content:"dopo";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}#mon{left:calc(50% - 54px)!important}
@@ -112,7 +114,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .rq s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 #qr img{width:min(230px,34vh);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:110px;border-width:5px}</style>
-<script>window.VERSIONE='vc0e6bf80'</script><script src="./collegamento.js?v=vc0e6bf80"></script>
+<script>window.VERSIONE='v1a303592'</script><script src="./collegamento.js?v=v1a303592"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -149,6 +151,6 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 </div>
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
-<div id="avv" hidden></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=vc0e6bf80"></script>
+<div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
+<script type="module" src="./app.js?v=v1a303592"></script>
 </body></html>

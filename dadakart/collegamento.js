@@ -11,11 +11,15 @@ class Centralino{constructor(url){this.url=url;this.ok=false;this.att=1000;this.
   w.onclose=()=>{this.ok=false;clearInterval(this.pi);cambio();setTimeout(()=>this.apri(),this.att);this.att=Math.min(15000,this.att*1.7)};w.onerror=()=>{try{w.close()}catch{}};clearInterval(this.pi);this.pi=setInterval(()=>{if(this.ok)w.send(new Uint8Array([192,0]))},20000)}
  iscr(t){this.temi.add(t);if(this.ok){const v=[0,1,...str(t),0];this.w.send(new Uint8Array([130,...len(v.length),...v]))}}
  via(t){this.temi.delete(t);if(this.ok){const v=[0,2,...str(t)];this.w.send(new Uint8Array([162,...len(v.length),...v]))}}
- manda(t,s){if(!this.ok||this.w.bufferedAmount>60000)return;const a=str(t),b=enc.encode(s),h=[48,...len(a.length+b.length),...a],o=new Uint8Array(h.length+b.length);o.set(h);o.set(b,h.length);this.w.send(o)}}
+ manda(t,s,fisso){if(!this.ok||this.w.bufferedAmount>60000)return;const a=str(t),b=enc.encode(s),h=[fisso?49:48,...len(a.length+b.length),...a],o=new Uint8Array(h.length+b.length);o.set(h);o.set(b,h.length);this.w.send(o)}}
 const cen=CENTR.map(u=>new Centralino(u)),stz=new Map(),cc=new Set(),su=()=>cen.some(c=>c.ok);let era=false;
 function cambio(){const s=su();if(s!=era){era=s;for(const f of cc)try{f(s)}catch{}}}
+const VT=BASE+'voti/',VOTI=new Map();let onV=()=>{};
+// voti delle piste: ognuno lascia il suo sul centralino (resta anche dopo) e ne tiene copia
+const segnaV=(k,v,q)=>{if(!/^[a-z0-9-]{2,30}\/[a-z0-9]{4,20}$/.test(k)||v!==1&&v!==-1)return;const o=VOTI.get(k);if(o&&o.q>=q)return;VOTI.set(k,{v,q});try{localStorage['dadakart.voti']=JSON.stringify([...VOTI].slice(-600))}catch{}onV()};try{for(const[k,o]of JSON.parse(localStorage['dadakart.voti']||'[]'))if(o)segnaV(k,o.v,+o.q||0)}catch{}
+window.dadaVoti={vota(p,id,v){const k=p+'/'+id,q=Date.now();segnaV(k,v,q);for(const c of cen)c.manda(VT+k,JSON.stringify({v,q}),true)},conta(p){let a=0,b=0;for(const[k,o]of VOTI)if(k.startsWith(p+'/'))o.v>0?a++:b++;return[a,b]},mio:(p,id)=>VOTI.get(p+'/'+id)?.v,on:f=>onV=f,rimanda(id){for(const[k,o]of VOTI)if(k.endsWith('/'+id))for(const c of cen)c.manda(VT+k,JSON.stringify(o),true)}};
 const manda=(t,o)=>{const s=JSON.stringify(o);for(const c of cen)c.manda(t,s)};
-function arriva(tema,m){const s=stz.get(tema);if(s&&m&&typeof m.p=='string'&&m.p!=io)s.ricevi(m)}
+function arriva(tema,m){if(tema.startsWith(VT)){if(m&&Number.isFinite(m.q)&&m.q<Date.now()+864e5)segnaV(tema.slice(VT.length),m.v,m.q);return}const s=stz.get(tema);if(s&&m&&typeof m.p=='string'&&m.p!=io)s.ricevi(m)}
 function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let mia={},n=Date.now()%1e9,sporco=true,ult=0,ultD=0,lista=null,chiusa=false;
  const io_={peer:io,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:{},updatedAt:Date.now()};
  const Z={ricevi(m,dir){if(m.to&&m.to!=io)return;if(m.x){if(P.delete(m.p))lista=null;chiudi(m.p);return}if(m.s){segnale(m.p,m.s);return}if(!Number.isInteger(m.n)||!m.d||typeof m.d!='object')return;const v=P.get(m.p);if(v&&m.n<=v.n&&v.n-m.n<1e7)return;P.set(m.p,{n:m.n,t:Date.now(),o:Object.freeze({peer:m.p,by:null,isMe:false,sameTab:false,kind:'viewer',guest:true,presence:Object.freeze(m.d),updatedAt:Date.now()})});lista=null;if(!v){sporco=true;ult=0;if(diretto)collega(m.p)}}};
@@ -33,7 +37,7 @@ function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let m
   if((sporco&&o-ult>=(diretto?70:600))||o-ult>(tutti?2500:1800)){ult=o;sporco=false;const s=mk();for(const c of cen)c.manda(tema,s);if(!tutti)for(const d of ap)try{d.send(s)}catch{}}},16);
  const addio=()=>{if(chiusa)return;chiusa=true;clearInterval(iv);manda(tema,{p:io,x:1});for(const p of[...L.keys()])chiudi(p);stz.delete(tema);for(const c of cen)c.via(tema)};addEventListener('pagehide',()=>manda(tema,{p:io,x:1}));
  return{name:nome,async presence(p){const q={...mia,...p};for(const k in q)if(q[k]===null||q[k]===undefined)delete q[k];mia=q;io_.presence=mia;io_.updatedAt=Date.now();sporco=true;lista=null},peers(){return lista??=[io_,...[...P.values()].map(v=>v.o)]},onPeers:()=>()=>{},connected:()=>su()||[...L.values()].some(l=>l.dc?.readyState=='open'),onConnection(f){cc.add(f);return()=>cc.delete(f)},emit:async()=>{},on:()=>()=>{},async leave(){addio()},diretti:()=>[...L.values()].filter(l=>l.dc?.readyState=='open').length}}
-const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
+for(const c of cen)c.iscr(VT+'#');const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
 const pronta=new Promise(r=>{const t=Date.now(),k=setInterval(()=>{if(su()){clearInterval(k);r(lobby)}else if(Date.now()-t>25000){clearInterval(k);r(null)}},100)});
 window.claude={use:async n=>n=='room'?pronta:null};window.SITO=true;window.dadaVia=()=>{for(const t of stz.keys())manda(t,{p:io,x:1})};
 })();
