@@ -1,0 +1,39 @@
+// Collegamento senza account: i dispositivi si trovano tramite due centralini pubblici (MQTT) e poi si parlano direttamente (WebRTC).
+// Se il collegamento diretto non riesce, si continua dal centralino. Offre al gioco le stesse chiamate di claude.use('room').
+(()=>{
+const BASE='dadakart-bari-7f3k/',CENTR=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+const io=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>(b%36).toString(36)).join(''),enc=new TextEncoder(),dec=new TextDecoder();
+const str=s=>{const b=enc.encode(s);return[b.length>>8,b.length&255,...b]},len=n=>{const o=[];do{let b=n%128;n=n>>7;if(n)b|=128;o.push(b)}while(n);return o};
+class Centralino{constructor(url){this.url=url;this.ok=false;this.att=1000;this.temi=new Set();this.apri()}
+ apri(){let w;try{w=new WebSocket(this.url,'mqtt')}catch{return}this.w=w;w.binaryType='arraybuffer';this.resto=new Uint8Array(0);
+  w.onopen=()=>{const v=[...str('MQTT'),4,2,0,30,...str('dk'+io+Math.random().toString(36).slice(2,6))];w.send(new Uint8Array([16,...len(v.length),...v]))};
+  w.onmessage=e=>{const n=new Uint8Array(e.data),b=new Uint8Array(this.resto.length+n.length);b.set(this.resto);b.set(n,this.resto.length);let i=0;for(;;){let j=i+1,m=1,l=0,c;if(j>=b.length)break;do{if(j>=b.length){c=-1;break}c=b[j++];l+=(c&127)*m;m*=128}while(c&128);if(c===-1||j+l>b.length)break;const t=b[i]>>4;if(t==2){this.ok=b[j+1]==0;this.att=1000;for(const x of this.temi)this.iscr(x);cambio()}else if(t==3){const k=b[j]*256+b[j+1],tema=dec.decode(b.subarray(j+2,j+2+k));try{arriva(tema,JSON.parse(dec.decode(b.subarray(j+2+k,j+l))))}catch{}}i=j+l}this.resto=b.slice(i)};
+  w.onclose=()=>{this.ok=false;clearInterval(this.pi);cambio();setTimeout(()=>this.apri(),this.att);this.att=Math.min(15000,this.att*1.7)};w.onerror=()=>{try{w.close()}catch{}};clearInterval(this.pi);this.pi=setInterval(()=>{if(this.ok)w.send(new Uint8Array([192,0]))},20000)}
+ iscr(t){this.temi.add(t);if(this.ok){const v=[0,1,...str(t),0];this.w.send(new Uint8Array([130,...len(v.length),...v]))}}
+ via(t){this.temi.delete(t);if(this.ok){const v=[0,2,...str(t)];this.w.send(new Uint8Array([162,...len(v.length),...v]))}}
+ manda(t,s){if(!this.ok||this.w.bufferedAmount>60000)return;const a=str(t),b=enc.encode(s),h=[48,...len(a.length+b.length),...a],o=new Uint8Array(h.length+b.length);o.set(h);o.set(b,h.length);this.w.send(o)}}
+const cen=CENTR.map(u=>new Centralino(u)),stz=new Map(),cc=new Set(),su=()=>cen.some(c=>c.ok);let era=false;
+function cambio(){const s=su();if(s!=era){era=s;for(const f of cc)try{f(s)}catch{}}}
+const manda=(t,o)=>{const s=JSON.stringify(o);for(const c of cen)c.manda(t,s)};
+function arriva(tema,m){const s=stz.get(tema);if(s&&m&&typeof m.p=='string'&&m.p!=io)s.ricevi(m)}
+function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let mia={},n=Date.now()%1e9,sporco=true,ult=0,ultD=0,lista=null,chiusa=false;
+ const io_={peer:io,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:{},updatedAt:Date.now()};
+ const Z={ricevi(m,dir){if(m.to&&m.to!=io)return;if(m.x){if(P.delete(m.p))lista=null;chiudi(m.p);return}if(m.s){segnale(m.p,m.s);return}if(!Number.isInteger(m.n)||!m.d||typeof m.d!='object')return;const v=P.get(m.p);if(v&&m.n<=v.n&&v.n-m.n<1e7)return;P.set(m.p,{n:m.n,t:Date.now(),o:Object.freeze({peer:m.p,by:null,isMe:false,sameTab:false,kind:'viewer',guest:true,presence:Object.freeze(m.d),updatedAt:Date.now()})});lista=null;if(!v){sporco=true;ult=0;if(diretto)collega(m.p)}}};
+ stz.set(tema,Z);for(const c of cen)c.iscr(tema);
+ // collegamento diretto: chiama chi ha il nome più basso
+ function lk(p){let l=L.get(p);if(!l){const pc=new RTCPeerConnection({iceServers:STUN});l={pc,dc:null,ice:[],nato:Date.now()};L.set(p,l);pc.onicecandidate=e=>{if(e.candidate)manda(tema,{p:io,to:p,s:{c:e.candidate.toJSON()}})};pc.ondatachannel=e=>usa(l,e.channel);pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))chiudi(p)}}return l}
+ function usa(l,dc){l.dc=dc;dc.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.p!=io)Z.ricevi(m,true)}catch{}};dc.onopen=()=>sporco=true}
+ async function collega(p){if(!window.RTCPeerConnection||io>p||L.has(p))return;try{const l=lk(p);usa(l,l.pc.createDataChannel('k',{ordered:false,maxRetransmits:0}));const o=await l.pc.createOffer();await l.pc.setLocalDescription(o);manda(tema,{p:io,to:p,s:{d:l.pc.localDescription.toJSON()}})}catch{}}
+ async function segnale(p,s){try{if(s.d){if(s.d.type=='offer')chiudi(p);const l=lk(p);await l.pc.setRemoteDescription(s.d);for(const c of l.ice)l.pc.addIceCandidate(c).catch(()=>{});l.ice=[];if(s.d.type=='offer'){await l.pc.setLocalDescription(await l.pc.createAnswer());manda(tema,{p:io,to:p,s:{d:l.pc.localDescription.toJSON()}})}}else if(s.c){const l=lk(p);l.pc.remoteDescription?l.pc.addIceCandidate(s.c).catch(()=>{}):l.ice.push(s.c)}}catch{}}
+ function chiudi(p){const l=L.get(p);if(l){L.delete(p);try{l.dc?.close();l.pc.close()}catch{}}}
+ const iv=setInterval(()=>{const o=Date.now();for(const[p,v]of P)if(o-v.t>12000){P.delete(p);lista=null;chiudi(p)}
+  if(diretto)for(const p of P.keys()){const l=L.get(p);if(!l)collega(p);else if(l.dc?.readyState!='open'&&o-l.nato>15000&&io<p)chiudi(p)}
+  const ap=[...P.keys()].map(p=>L.get(p)?.dc).filter(d=>d?.readyState=='open'),tutti=ap.length==P.size&&P.size>0;let m=null;const mk=()=>m??=JSON.stringify({p:io,n:++n,d:mia});
+  if(sporco&&ap.length&&o-ultD>=30){ultD=o;const s=mk();for(const d of ap)if(d.bufferedAmount<30000)try{d.send(s)}catch{}if(tutti)sporco=false}
+  if((sporco&&o-ult>=(diretto?70:600))||o-ult>(tutti?2500:1800)){ult=o;sporco=false;const s=mk();for(const c of cen)c.manda(tema,s);if(!tutti)for(const d of ap)try{d.send(s)}catch{}}},16);
+ const addio=()=>{if(chiusa)return;chiusa=true;clearInterval(iv);manda(tema,{p:io,x:1});for(const p of[...L.keys()])chiudi(p);stz.delete(tema);for(const c of cen)c.via(tema)};addEventListener('pagehide',()=>manda(tema,{p:io,x:1}));
+ return{name:nome,async presence(p){const q={...mia,...p};for(const k in q)if(q[k]===null||q[k]===undefined)delete q[k];mia=q;io_.presence=mia;io_.updatedAt=Date.now();sporco=true;lista=null},peers(){return lista??=[io_,...[...P.values()].map(v=>v.o)]},onPeers:()=>()=>{},connected:()=>su()||[...L.values()].some(l=>l.dc?.readyState=='open'),onConnection(f){cc.add(f);return()=>cc.delete(f)},emit:async()=>{},on:()=>()=>{},async leave(){addio()},diretti:()=>[...L.values()].filter(l=>l.dc?.readyState=='open').length}}
+const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
+const pronta=new Promise(r=>{const t=Date.now(),k=setInterval(()=>{if(su()){clearInterval(k);r(lobby)}else if(Date.now()-t>25000){clearInterval(k);r(null)}},100)});
+window.claude={use:async n=>n=='room'?pronta:null};window.SITO=true;
+})();
