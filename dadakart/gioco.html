@@ -24,7 +24,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .st{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;gap:3px 8px;font:500 15px/1 "Barlow Condensed",Arial;margin-top:5px;align-items:center}
 .st u{height:5px;background:#aaa89d;display:block}.st u::before{content:"";display:block;height:100%;width:var(--v);background:#000}
 #griglia{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;overflow:auto;touch-action:pan-y;align-content:start}
-#griglia button{aspect-ratio:1;background:#1a1b1e url(./volti.webp) 0 0/700% 400%;filter:grayscale(1) brightness(.75);border:2px solid #0000}
+#griglia button{aspect-ratio:1;background:#1a1b1e url(./volti.webp) 0 0/700% 400%;filter:saturate(.7) brightness(.8);border:2px solid #0000}
 #griglia .on{filter:none;border-color:var(--sangue)}
 .foot{grid-area:3/1/4/3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding-top:8px}
 .foot p{margin:0;font-size:16px;max-width:58ch;text-shadow:0 0 5px #000,0 0 5px #000}
@@ -152,8 +152,16 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .ingb{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start}#ingM{width:clamp(132px,36vmin,240px);aspect-ratio:1;background:#000b;cursor:crosshair;display:block;touch-action:none}.ingG #ingM{width:min(74vmin,calc(100vw - 24px))}@media(max-height:480px){.ingG #ingM{width:58vh}}#ingV{background:var(--sangue);color:#fff;font-size:18px;line-height:1.15;padding:4px 10px}#ingV:empty{display:none}#ingZ{min-height:38px;font-size:16px;background:#000}
 .inge{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:end;gap:8px}.inge>div{display:flex;flex-direction:column;gap:7px}.inge button{width:54px;height:54px;background:#000c;color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center;padding:0}#ingJ{width:124px;height:124px;border-radius:50%;background:#0009;border:3px solid #fff8;display:grid;place-items:center;touch-action:none}#ingJ i{width:52px;height:52px;border-radius:50%;background:var(--osso)}body:not(.touch) .inge .tc{display:none!important}.ingG.touch .inge{display:none}
 @media(max-width:560px){.inge{flex-direction:column;align-items:flex-end}.inge>div:not(#ingJ){flex-direction:row}#ingT{top:128px}.bot{gap:6px!important}.bot .go{font-size:clamp(15px,4.7vw,20px)!important;padding:12px 9px!important}}
+/* roulette e scritte: più piccole, si vede la pista sotto */
+@keyframes velo_{to{opacity:.4}}.jp{zoom:.66;animation:jin .55s cubic-bezier(.25,1.8,.5,1),jhue 1.4s linear infinite,velo_ .25s .5s forwards!important}.jp.mini{zoom:.74}.ob{zoom:.8;animation:jin .45s cubic-bezier(.25,1.8,.5,1),velo_ .25s .5s forwards!important}.jp.via,.ob.via{animation:none!important;opacity:0!important}.jp .raggi{opacity:.5}
+#slot{width:72px!important;height:72px!important}#slot2{left:calc(50% + 43px)!important;width:50px!important;height:50px!important}#toast{font-size:20px}#toast.col,.rq>u{font-size:clamp(20px,3.8vh,31px)!important}#msg{font-size:clamp(34px,10.5vh,86px)}
+/* carta del pilota */
+.st{grid-template-columns:auto auto auto auto!important;justify-content:center;gap:5px 9px!important;font-size:16px!important}.st span{text-align:right}.st u{display:flex!important;gap:2px;height:10px!important;background:none!important}.st u::before{display:none!important}.st s{width:15px;height:10px;background:#aaa89d;text-decoration:none}.st s.on{background:#b3121d}
+.tipo{margin:6px 0 1px;font:500 15px/1.2 "Barlow Condensed",Arial;color:#222}.tipo strong{padding:1px 8px;color:#000;font-weight:800}
+.tipo .w1,#griglia .w1::after{background:#7fd6ff}.tipo .w2,#griglia .w2::after{background:#7dea8c}.tipo .w3,#griglia .w3::after{background:#ffe04a}.tipo .w4,#griglia .w4::after{background:#ff9a3a}.tipo .w5,#griglia .w5::after{background:#ff5a5a}#griglia button{position:relative}#griglia button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px}
+@media(max-height:480px){.tipo{font-size:13px;margin-top:3px}.st{font-size:14px!important;gap:3px 7px!important}#slot{width:58px!important;height:58px!important}#slot2{left:calc(50% + 35px)!important;width:42px!important;height:42px!important}}
 </style>
-<script>window.VERSIONE='v867b377a'</script><script src="./collegamento.js?v=v867b377a"></script>
+<script>window.VERSIONE='vd7aa2ed0'</script><script src="./collegamento.js?v=vd7aa2ed0"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js":"sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -194,5 +202,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v867b377a"></script>
+<script type="module" src="./app.js?v=vd7aa2ed0"></script>
 </body></html>
