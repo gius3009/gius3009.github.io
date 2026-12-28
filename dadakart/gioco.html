@@ -101,7 +101,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 #monta{position:fixed;inset:0;display:grid;place-items:center;background:#000d;overflow:auto;touch-action:pan-y;z-index:3}#monta>div{width:min(1000px,96vw);padding:12px}#monta h2{margin:0 0 6px;font:700 40px/1 UnifrakturCook,Georgia,serif}#monta .row{margin-top:10px}
 .tt{margin:8px 0 4px!important;color:#b9b8b0;font-size:16px}.rc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cop,.pis{background:#17181b;border:3px solid #3a3b40;padding:5px;color:var(--osso);text-align:center;min-width:0}.cop b,.pis b{display:block;font-size:17px;line-height:1.15;padding:4px 0 1px}.cop div{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.pis canvas,.cop canvas{width:100%;display:block}.cop.on,.pis.on{border-color:#ffd21a;background:#3a2c08}
-#online.largo>div{width:min(1180px,97vw)}#online.largo #oDentro{display:grid;grid-template-columns:300px 1fr;gap:0 26px;align-items:start}#online.largo #oDentro>*{grid-column:1}#online.largo #oSet{grid-column:2;grid-row:1/9;text-align:left}#online.largo #oCod{font-size:72px!important}
+#online.largo>div{width:min(1180px,97vw)}#online.largo #oDentro{display:grid;grid-template-columns:min(440px,37vw) minmax(0,1fr);gap:0 28px;align-items:start}#online.largo #oDentro>*{grid-column:1}#online.largo #oSet{grid-column:2;grid-row:1/9;text-align:left}#online.largo #oCod{font-size:72px!important}
 #oGente li{align-items:center}#oGente li span{flex:1 1 0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}#oGente li span:nth-of-type(1){font-weight:700;color:inherit}#oGente li span:last-child{flex:none!important}.scr #hud #pause,.scr #hud #fs2{top:auto;bottom:8px}.scr #hud #fs2{right:62px}#oGente u{width:44px;height:44px;flex:none;background:#1a1b1e url(./volti.webp) 0 0/700% 400%}#oGente li.ok{outline:2px solid #1fe06a}#oGente li.ok span:last-child{color:#1fe06a;font-weight:700}
 .solo-lob{display:none!important}.lob .solo-lob{display:block!important}.lob #gTorneo,.lob #gOnline,.lob .mus,.lob #help,.lob #cont{display:none!important}.ok#gPronto,.ok#padP{background:#12803c}#padP{position:fixed;left:50%;translate:-50%;top:46%;z-index:4;font-size:34px;padding:18px 44px}
 @media(max-width:760px){.rc{grid-template-columns:1fr}.rp{grid-template-columns:repeat(2,1fr)}#online.largo #oDentro{grid-template-columns:1fr}#online.largo #oSet{grid-column:1;grid-row:auto}.cop div{display:none}}
@@ -132,8 +132,8 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 @media(max-height:480px){#slot{width:72px!important;height:72px!important}#slot2{left:calc(50% + 44px)!important;width:54px!important;height:54px!important}#mon{left:calc(50% - 46px)!important}}
 .rq s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
-#qr img{width:min(420px,56vh,86vw);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:min(300px,44vh,80vw);border-width:9px}</style>
-<script>window.VERSIONE='v471c47ce'</script><script src="./collegamento.js?v=v471c47ce"></script>
+#qr img{box-sizing:border-box;width:min(100%,440px,66vh);aspect-ratio:1;image-rendering:pixelated;border:12px solid #fff;margin:6px 0;cursor:zoom-in}#oDentro:not(.sch) #qr img{width:min(100%,320px,50vh)}#qr.pieno{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;cursor:zoom-out}#oDentro #qr.pieno img{width:min(96vh,96vw)!important;margin:0}@media(max-width:760px){#oDentro #qr img{width:min(86vw,60vh)!important}}</style>
+<script>window.VERSIONE='v43981881'</script><script src="./collegamento.js?v=v43981881"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -151,7 +151,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
   <div class="row"><button class="go" id="oCrea">Crea stanza</button><button class="go sec" id="oSchermo">Usa questo PC come schermo</button></div><p class="nota">Ognuno sul suo dispositivo, oppure gara sullo schermo grande e telefoni come joystick.</p>
   <div id="oStanze"></div>
   <div class="row"><input id="oIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Codice" aria-label="Codice stanza"><button class="go sec" id="oEntra">Entra</button></div></div>
- <div id="oDentro" hidden><p>Codice stanza</p><b id="oCod"></b><div id="qr"></div><ol id="oGente"></ol><div id="oSet" hidden></div><p id="oAtt"></p><div class="row"><button class="go" id="oVia">Inizia torneo</button><button class="go sec" id="oEsci">Esci dalla stanza</button></div></div>
+ <div id="oDentro" hidden><p>Codice stanza</p><b id="oCod"></b><div id="qr" title="Tocca per ingrandirlo a tutto schermo"></div><ol id="oGente"></ol><div id="oSet" hidden></div><p id="oAtt"></p><div class="row"><button class="go" id="oVia">Inizia torneo</button><button class="go sec" id="oEsci">Esci dalla stanza</button></div></div>
  <p id="oMsg"></p>
  <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
 </div></div>
@@ -174,5 +174,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v471c47ce"></script>
+<script type="module" src="./app.js?v=v43981881"></script>
 </body></html>
