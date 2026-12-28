@@ -124,6 +124,8 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 #nuovoP{position:fixed;left:50%;top:22%;translate:-50%;z-index:9;background:#000e;border:4px solid var(--c);padding:14px 24px;text-align:center;max-width:92vw;animation:np .5s cubic-bezier(.3,1.6,.5,1)}#nuovoP b{display:block;font-size:clamp(22px,5vh,36px);color:var(--c)}#nuovoP span{font-size:18px}@keyframes np{from{scale:.3;opacity:0}}
 #pausaT{display:none;position:fixed;inset:0;z-index:6;background:#000c;place-items:center;font-size:34px;font-weight:700}.pad.inpausa #pausaT{display:grid}
 #bItem[data-d=giu]{outline:5px solid #ff3b5e;translate:0 12px}#bItem[data-d=su]{outline:5px solid #3fe56e;translate:0 -12px}.scr #hud #pause{width:62px!important;height:62px!important;font-size:22px}.scr #hud #fs2{right:82px!important;width:62px;height:62px}
+#sta{position:fixed;inset:0;z-index:7;background:#000e;display:grid;place-items:center;overflow:auto;touch-action:pan-y}#sta>div{width:min(960px,95vw);padding:14px}#sta h2{margin:0;font:700 40px/1 UnifrakturCook,Georgia,serif}#staP{margin:4px 0 12px}#staN{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}#staN div{background:#17181b;padding:10px 12px}#staN b{display:block;font-size:32px;line-height:1.05;color:#ffd21a}#staN span{font-size:15px;line-height:1.15;display:block}#staT{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px;font-variant-numeric:tabular-nums}#staT th{text-align:left;color:#c9c8c0;font-weight:500;padding:5px 6px}#staT td{padding:7px 6px;border-top:1px solid #3a3b40}#staT td:not(:first-child),#staT th:not(:first-child){text-align:right}#staX{margin:12px 0}
+#endS{font-size:clamp(15px,3vh,20px)}
 #avv{position:fixed;left:50%;translate:-50%;bottom:14px;z-index:6;background:var(--osso);color:#000;font-weight:700;padding:9px 16px;max-width:90vw;text-align:center}
 #fs2{position:absolute;right:10px;top:64px;width:46px;height:46px;background:#000b;pointer-events:auto;display:grid;place-items:center;padding:0}.scr #hud #fs2{visibility:visible}
 #slot{width:88px!important;height:88px!important;border-width:3px!important}#slot2{left:calc(50% + 52px)!important;top:10px!important;width:62px!important;height:62px!important;border:2px solid var(--osso)!important}#slot2::before{content:"dopo";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}#mon{left:calc(50% - 54px)!important}
@@ -131,7 +133,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .rq s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 #qr img{width:min(420px,56vh,86vw);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:min(300px,44vh,80vw);border-width:9px}</style>
-<script>window.VERSIONE='v6fa807ec'</script><script src="./collegamento.js?v=v6fa807ec"></script>
+<script>window.VERSIONE='vb36d7b4f'</script><script src="./collegamento.js?v=vb36d7b4f"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -139,7 +141,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
  <div id="scelta"><div id="who"></div><div id="griglia"></div></div>
  <div class="foot"><p id="help"></p><p class="solo-lob" id="lobT"></p>
   <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><span hidden><select id="coppa"></select><select id="pista"></select><select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select><select id="bot"><option value="0">Misti</option><option value="1">Facili</option><option value="2">Normali</option><option value="3">Difficili</option><option value="4">Bastardi</option></select><select id="gasA"><option value="0">Mano</option><option value="1">Auto</option></select></span></div>
-  <div class="mus"><button class="testo" id="gPot">Poteri</button><button class="testo" id="gImp">Impostazioni</button><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button><button class="testo" id="musO">Spegni</button><button class="testo" id="fs">Tutto schermo</button></div>
+  <div class="mus"><button class="testo" id="gSta">Statistiche</button><button class="testo" id="gPot">Poteri</button><button class="testo" id="gImp">Impostazioni</button><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button><button class="testo" id="musO">Spegni</button><button class="testo" id="fs">Tutto schermo</button></div>
   <div class="bot"><button class="go sec" id="gTorneo">Gioca da solo</button><button class="go" id="gOnline">Online</button><button class="go sec solo-lob" id="gEsci">Esci</button><button class="go solo-lob" id="gPronto">Pronto</button></div></div>
 </div>
 <div id="carico" hidden></div><div id="monta" hidden><div><h2>Scegli la gara</h2><div id="mGara"></div><div class="row"><button class="go" id="mVia">Via</button><button class="go sec" id="mNo">Indietro</button></div></div></div><button class="go" id="padP" hidden>Pronto</button>
@@ -154,7 +156,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
  <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
 </div></div>
 <div id="mod" hidden><b>Trascina i tasti. Toccane uno e cambia grandezza.</b><div class="row"><button class="go sec" id="modM">Più piccolo</button><button class="go sec" id="modP">Più grande</button><button class="go sec" id="modR">Come prima</button><button class="go" id="modF">Fatto</button></div></div>
-<div id="pot" hidden><div><h2>Poteri</h2><p id="potT"></p><div id="potL"></div><button class="go" id="potX">Fatto</button></div></div><div id="nuovoP" hidden></div><div id="pausaT">Pausa dal computer</div>
+<div id="sta" hidden><div><h2>Statistiche</h2><p id="staP"></p><div id="staN"></div><table id="staT"><thead><tr><th>Pista</th><th>Gare</th><th>Vinte</th><th>Posto medio</th><th>Tempo</th><th>Giro</th></tr></thead><tbody id="staB"></tbody></table><button class="go" id="staX">Fatto</button></div></div><div id="pot" hidden><div><h2>Poteri</h2><p id="potT"></p><div id="potL"></div><button class="go" id="potX">Fatto</button></div></div><div id="nuovoP" hidden></div><div id="pausaT">Pausa dal computer</div>
 <div id="imp" hidden><div><h2>Impostazioni</h2><div id="impL"></div><button class="go" id="impX">Fatto</button></div></div>
 <div id="guasto" hidden><div><h2>Si è rotto qualcosa</h2><p>La gara è salvata: ricarica e riprendi da dove eri.</p><p id="gTxt"></p><button class="go" id="gRic">Ricarica</button></div></div>
 <div id="viste" hidden></div><div id="titolo" hidden></div><div id="padT"></div>
@@ -172,5 +174,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v6fa807ec"></script>
+<script type="module" src="./app.js?v=vb36d7b4f"></script>
 </body></html>
