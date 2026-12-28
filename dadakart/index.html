@@ -5,7 +5,7 @@
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#060607;touch-action:none;overscroll-behavior:none}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#060607}</style></head><body>
 <script>
 // Guscio: tiene il gioco in un riquadro e lo sostituisce con la versione nuova senza ricaricare la pagina.
-let ver='v7c4682e6',vivo=null,nuovo=null,cerco=0;
+let ver='vc0e6bf80',vivo=null,nuovo=null,cerco=0;
 const crea=(v,att,h)=>{const f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad; screen-wake-lock; clipboard-write; web-share; accelerometer';f.src='gioco.html?v='+v+(att?'&attesa=1':'')+(h||'');f.title='Dada Kart';if(att){f.style.opacity=0;f.style.zIndex=-1;f.style.pointerEvents='none'}f.v=v;document.body.append(f);return f};
 const leggi=()=>fetch('versione.json',{cache:'no-store'}).then(r=>r.json()).then(j=>/^\w+$/.test(j.v)?j.v:null).catch(()=>null);
 const parti=v=>{if(vivo)return;ver=v||ver;vivo=crea(ver,false,location.hash);vivo.onload=()=>vivo.contentWindow.focus();if(location.hash)history.replaceState(null,'',location.pathname)};
