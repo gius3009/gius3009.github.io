@@ -111,6 +111,13 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .vimp{display:flex;gap:10px;align-items:center;margin:5px 0}.vimp span{flex:0 0 118px;font-size:17px}.vimp div{display:flex;flex:1;gap:4px}.vimp button{flex:1;min-height:46px;background:#2a2b2f;color:#fff;border:2px solid #4a4b52;font-size:16px;font-weight:700;padding:4px}.vimp button.on{background:#ffd21a;color:#000;border-color:#ffd21a}@media(max-width:480px){.vimp{flex-direction:column;align-items:stretch;gap:3px}.vimp span{flex:none}}
 .nomap #map{display:none}#touch button{zoom:var(--tz,1)}.manc #pad{left:auto;right:0}.manc #bGas{right:auto;left:16px}.manc #bDrift{right:auto;left:132px}.manc #bItem{right:auto;left:106px}.manc #bBrake{right:auto;left:20px}
 .cer #end{background:none;place-items:center end}.cer #end>div{width:min(330px,42vw);background:#000b;margin-right:10px;animation:cer .5s 4.6s both}.cer #end h2{font-size:27px}.cer #end li{font-size:16px;padding:0 6px}@keyframes cer{from{opacity:0;translate:60px}}@media(orientation:portrait){.cer #end{place-items:end center}.cer #end>div{width:94vw;margin:0}}
+#hud,#viste,#titolo,.rq>*,#toast,#msg,#zona,#lap,#pos,#mon,#end li,#end h2,#end p{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 -2px 0 #000,0 2px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 4px 9px #000,0 0 14px #000!important}#touch button,#pause,#end li.me span,#card *{text-shadow:none!important}#card h2,#card p{color:#fff}#zona{color:#fff!important}#zona.rosso{color:#ff5a64!important}.rq em{color:#fff!important}
+#toast{font-size:24px}#toast.col,.rq u{font-size:clamp(24px,5vh,40px)!important}
+#end>div{width:min(780px,95vw)}#end #voto b{flex:1}#end h2{font-size:46px}#end li{font-size:clamp(17px,4.1vh,30px)!important;padding:clamp(1px,.45vh,5px) 12px!important;align-items:center;background:#0b0b0dcc;margin:2px 0;font-weight:700;will-change:transform}#end li span:nth-child(2){color:var(--c,#fff)}#end li.um{outline:2px solid #ffffff55}#end li.me span:nth-child(2){color:#000}#end li.su{animation:su 1s}@keyframes su{40%{background:#12803c}}
+.cer #end>div{width:min(400px,46vw)!important}.cer #end li{font-size:clamp(14px,3.2vh,20px)!important;padding:1px 8px!important}.cer #voto{flex-wrap:wrap;gap:6px!important}.cer #voto b{flex:1 0 100%}.cer #voto .go{flex:1;padding:8px}
+@media(max-height:480px){#end li{font-size:clamp(15px,4.4vh,20px)!important}#end h2{font-size:26px!important}#end #voto{margin:0 0 5px;padding:4px 10px}#end #voto .go{padding:7px 12px;font-size:17px}}
+#mod{position:fixed;left:0;right:0;top:0;z-index:8;background:#000d;padding:8px 12px;text-align:center}#mod .row{display:flex;gap:8px;justify-content:center;margin-top:6px}#mod .go{font-size:17px;padding:11px 13px}.modt #hud>*:not(#touch){display:none!important}.modt #knob{opacity:.5}.modt{background:#1a1b1e}.scelto{outline:4px solid #ffd21a;outline-offset:3px}
+.gauto #bGas{display:none}.gauto #bDrift{right:18px;bottom:16px;width:128px;height:128px;font-size:22px;background:#b3121dcc}.gauto #bDrift small{display:none}.gauto #bItem{right:158px;bottom:30px;width:92px;height:92px}.gauto #bBrake{right:44px;bottom:160px;width:70px;height:70px}.gauto.manc #bDrift{right:auto;left:18px}.gauto.manc #bItem{right:auto;left:158px}.gauto.manc #bBrake{right:auto;left:44px}
 #avv{position:fixed;left:50%;translate:-50%;bottom:14px;z-index:6;background:var(--osso);color:#000;font-weight:700;padding:9px 16px;max-width:90vw;text-align:center}
 #fs2{position:absolute;right:10px;top:64px;width:46px;height:46px;background:#000b;pointer-events:auto;display:grid;place-items:center;padding:0}.scr #hud #fs2{visibility:visible}
 #slot{width:88px!important;height:88px!important;border-width:3px!important}#slot2{left:calc(50% + 52px)!important;top:10px!important;width:62px!important;height:62px!important;border:2px solid var(--osso)!important}#slot2::before{content:"dopo";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}#mon{left:calc(50% - 54px)!important}
@@ -118,7 +125,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .rq s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 #qr img{width:min(420px,56vh,86vw);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:min(300px,44vh,80vw);border-width:9px}</style>
-<script>window.VERSIONE='v1430b3e4'</script><script src="./collegamento.js?v=v1430b3e4"></script>
+<script>window.VERSIONE='v7d5f5f12'</script><script src="./collegamento.js?v=v7d5f5f12"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -140,6 +147,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
  <p id="oMsg"></p>
  <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
 </div></div>
+<div id="mod" hidden><b>Trascina i tasti. Toccane uno e cambia grandezza.</b><div class="row"><button class="go sec" id="modM">Più piccolo</button><button class="go sec" id="modP">Più grande</button><button class="go sec" id="modR">Come prima</button><button class="go" id="modF">Fatto</button></div></div>
 <div id="imp" hidden><div><h2>Impostazioni</h2><div id="impL"></div><button class="go" id="impX">Fatto</button></div></div>
 <div id="guasto" hidden><div><h2>Si è rotto qualcosa</h2><p>La gara è salvata: ricarica e riprendi da dove eri.</p><p id="gTxt"></p><button class="go" id="gRic">Ricarica</button></div></div>
 <div id="viste" hidden></div><div id="titolo" hidden></div><div id="padT"></div>
@@ -157,5 +165,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v1430b3e4"></script>
+<script type="module" src="./app.js?v=v7d5f5f12"></script>
 </body></html>
