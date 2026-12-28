@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8">
+<html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>Dada Kart</title>
 <meta name="claude:search" content="Dada Kart: gioco 3D di corse con i kart ambientato in una Bari notturna, nera e piovosa, da soli, online fino a 10, o su uno schermo grande con i telefoni come joystick. Si sceglie uno dei 26 piloti e si corrono tornei in coppe da 4 gare con derapate, turbo, scorciatoia contromano e oggetti baresi, da tastiera o touch. Kart racing game.">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -146,8 +146,8 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .rq>s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 #qr img{box-sizing:border-box;width:min(100%,440px,66vh);aspect-ratio:1;image-rendering:pixelated;border:12px solid #fff;margin:6px 0;cursor:zoom-in}#oDentro:not(.sch) #qr img{width:min(100%,320px,50vh)}#qr.pieno{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;cursor:zoom-out}#oDentro #qr.pieno img{width:min(96vh,96vw)!important;margin:0}@media(max-width:760px){#oDentro #qr img{width:min(86vw,60vh)!important}}</style>
-<script>window.VERSIONE='v2ffd393c'</script><script src="./collegamento.js?v=v2ffd393c"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<script>window.VERSIONE='ve40060eb'</script><script src="./collegamento.js?v=ve40060eb"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js":"sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
  <div class="tit"><h1>Dada Kart</h1><p class="sub" id="stat"></p><button class="go sec" id="cont" hidden></button></div>
@@ -166,7 +166,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
   <div class="row"><input id="oIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Codice" aria-label="Codice stanza"><button class="go sec" id="oEntra">Entra</button></div></div>
  <div id="oDentro" hidden><p>Codice stanza</p><b id="oCod"></b><div id="qr" title="Tocca per ingrandirlo a tutto schermo"></div><ol id="oGente"></ol><div id="oSet" hidden></div><p id="oAtt"></p><div class="row"><button class="go" id="oVia">Inizia torneo</button><button class="go sec" id="oEsci">Esci dalla stanza</button></div></div>
  <p id="oMsg"></p>
- <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
+ <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a><a class="osm" href="./crediti.html" target="_blank" rel="noopener">Crediti musica e mappe</a></div>
 </div></div>
 <div id="mod" hidden><b>Trascina i tasti. Toccane uno e cambia grandezza.</b><div class="row"><button class="go sec" id="modM">Più piccolo</button><button class="go sec" id="modP">Più grande</button><button class="go sec" id="modR">Come prima</button><button class="go" id="modF">Fatto</button></div></div>
 <div id="sta" hidden><button class="chiudi" id="staC" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="4" fill="none"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div><h2>Statistiche</h2><p id="staP"></p><div id="staN"></div><table id="staT"><thead><tr><th>Pista</th><th>Gare</th><th>Vinte</th><th>Posto medio</th><th>Tempo</th><th>Giro</th></tr></thead><tbody id="staB"></tbody></table><button class="go" id="staX">Fatto</button></div></div><div id="pot" hidden><button class="chiudi" id="potC" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="4" fill="none"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div><h2>Poteri</h2><p id="potT"></p><div id="potL"></div><button class="go" id="potX">Fatto</button></div></div><div id="festaP"></div><div id="pausaT">Pausa dal computer</div>
@@ -187,5 +187,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v2ffd393c"></script>
+<script type="module" src="./app.js?v=ve40060eb"></script>
 </body></html>
