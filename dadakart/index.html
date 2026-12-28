@@ -51,11 +51,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #pad{position:absolute;left:0;top:25%;bottom:0;width:46%;pointer-events:auto}
 #knob{position:absolute;width:124px;height:58px;border:2px solid #d8d6cc88;border-radius:29px;translate:-50% -50%;left:36%;top:62%}
 #knob::after{content:"";position:absolute;left:calc(50% + var(--x,0px));top:50%;width:48px;height:48px;border-radius:50%;background:var(--osso);translate:-50% -50%}
-#touch button{position:absolute;pointer-events:auto;border-radius:50%;background:#000a;border:2px solid var(--osso);font-weight:700;font-size:17px;touch-action:none}
+#touch,#touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#touch button{position:absolute;pointer-events:auto;border-radius:50%;background:#000a;border:2px solid var(--osso);font-weight:700;font-size:17px;touch-action:none}
 #touch button:active{background:#fff5}
 #bGas{right:16px;bottom:16px;width:112px;height:112px;background:#b3121dcc!important;font-size:25px!important}
-#bDrift{right:138px;bottom:14px;width:88px;height:88px}
-#bItem{right:112px;bottom:112px;width:78px;height:78px;padding:8px}
+#bDrift{right:132px;bottom:12px;width:104px;height:104px;line-height:1}#bDrift small{display:block;font-size:13px}#touch .on{background:#fff5!important}
+#bItem{right:106px;bottom:124px;width:78px;height:78px;padding:8px}
 #bBrake{right:20px;bottom:140px;width:62px;height:62px;font-size:14px!important}
 body.touch #pos{bottom:auto;top:86px;font-size:52px}
 #end{position:fixed;inset:0;display:grid;place-items:center;background:#000c;overflow:auto;touch-action:pan-y}
@@ -96,15 +96,16 @@ input:focus-visible,select:focus-visible{outline:3px solid #fff}
 #end li.um{color:#fff;font-weight:700}#end li span:nth-child(3){color:#8d8c86}#end li.me span{color:#000}#end p{margin:0 0 8px}
 @media(max-height:480px){#menu h1{font-size:44px}#menu .sub{font-size:14px;max-width:30ch}#slot2{width:38px;height:38px;left:calc(50% + 38px)}#mon{left:calc(50% - 40px);font-size:19px}.foot p{max-width:44vw;font-size:13px;line-height:1.15}#griglia button{aspect-ratio:1.25}input,select{height:40px}#card h2{font-size:28px}#card p{font-size:15px;margin-bottom:4px}#end li{font-size:15px;padding:0 8px}#end h2{font-size:28px}}
 @media(orientation:portrait) and (max-width:760px){.foot p{display:none}.bot,.opz{justify-content:center;width:100%}#menu .sub{max-width:none}#mon{top:80px;left:18px;translate:none;top:140px}#slot2{top:70px;left:calc(42% + 36px);width:36px;height:36px}}
+#nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
 #qr img{width:min(230px,34vh);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:110px;border-width:5px}</style>
-<script src="./collegamento.js"></script>
+<script>window.VERSIONE='v1a8ddbf2';fetch('./versione.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(/^\w+$/.test(j.v)&&j.v!=VERSIONE&&!location.search.includes(j.v))location.replace(location.pathname+'?v='+j.v+location.hash)}).catch(()=>{})</script><script src="./collegamento.js?v=v1a8ddbf2"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
  <div class="tit"><h1>Dada Kart</h1><p class="sub" id="stat"></p><button class="go sec" id="cont" hidden></button></div>
  <div id="scelta"><div id="who"></div><div id="griglia"></div></div>
  <div class="foot"><p id="help"></p>
-  <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><label>Coppa <select id="coppa"></select></label><label>Pista singola <select id="pista"></select></label><label>Cilindrata <select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select></label></div>
+  <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><label>Coppa <select id="coppa"></select></label><label>Pista singola <select id="pista"></select></label><label>Cilindrata <select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select></label><label>Avversari <select id="bot"><option value="0">Misti</option><option value="1">Facili</option><option value="2">Normali</option><option value="3">Difficili</option><option value="4">Bastardi</option></select></label><label>Gas <select id="gasA"><option value="0">Mano</option><option value="1">Auto</option></select></label></div>
   <div class="mus"><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button></div>
   <div class="bot"><button class="go sec" id="gVeloce">Gara singola</button><button class="go sec" id="gTorneo">Torneo</button><button class="go" id="gOnline">Online</button></div></div>
 </div>
@@ -128,12 +129,12 @@ input:focus-visible,select:focus-visible{outline:3px solid #fff}
  <div id="lap" class="big"></div><div id="slot"></div><div id="slot2"></div><div id="mon"></div><div id="rete"></div><canvas id="map" width="240" height="240"></canvas>
  <div id="pos" class="big"></div><div id="msg" class="big"></div><div id="toast"></div><div id="zona"></div>
  <div id="touch" hidden><div id="pad"><div id="knob"></div></div>
-  <button id="bBrake">FRENO</button><button id="bItem" aria-label="Usa oggetto"></button><button id="bDrift">DERAPA</button><button id="bGas">GAS</button></div>
+  <button id="bBrake">FRENO</button><button id="bItem" aria-label="Usa oggetto"></button><button id="bDrift">DERAPA<small>+ gas</small></button><button id="bGas">GAS</button></div>
  <div id="card" hidden><canvas id="bigmap" width="624" height="624"></canvas><div><h2 id="cT"></h2><p>Segui le <em>frecce rosse</em>: stanno sempre sul lato esterno della curva.</p><p>Al bivio col cartello rosso si va <em>contromano</em>: <span id="cB"></span>. Più corta, ma con le macchine in faccia.</p><p>Gas quando compare il <em>2</em>: partenza col turbo.</p></div></div>
  <button id="pause" aria-label="Pausa">II</button>
 </div>
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
-<noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./game.js"></script>
+<button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
+<script type="module" src="./app.js?v=v1a8ddbf2"></script>
 </body></html>
