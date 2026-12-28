@@ -107,22 +107,26 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 @media(max-width:760px){.rc{grid-template-columns:1fr}.rp{grid-template-columns:repeat(2,1fr)}#online.largo #oDentro{grid-template-columns:1fr}#online.largo #oSet{grid-column:1;grid-row:auto}.cop div{display:none}}
 #voto{position:fixed;left:50%;translate:-50%;bottom:16px;z-index:5;display:flex;gap:10px;align-items:center;background:#000d;padding:9px 12px;max-width:96vw}#voto b{font-size:19px;line-height:1.1}#voto .go{font-size:20px;padding:11px 16px;background:#2a2b2f}#vSi.ok{background:#12803c!important}#vNo.ok{background:#b3121d!important}#end #voto{position:static;translate:none;margin:0 0 10px;max-width:none;justify-content:space-between}
 .pis em{display:block;font-style:normal;font-size:14px;color:#b9b8b0}
+#imp{position:fixed;inset:0;z-index:7;background:#000d;display:grid;place-items:center;overflow:auto;touch-action:pan-y}#imp>div{width:min(620px,95vw);padding:14px}#imp h2{margin:0 0 4px;font:700 38px/1 UnifrakturCook,Georgia,serif}#imp h3{margin:14px 0 4px;font-size:18px;color:#ffd21a}#impX{margin-top:14px}
+.vimp{display:flex;gap:10px;align-items:center;margin:5px 0}.vimp span{flex:0 0 118px;font-size:17px}.vimp div{display:flex;flex:1;gap:4px}.vimp button{flex:1;min-height:46px;background:#2a2b2f;color:#fff;border:2px solid #4a4b52;font-size:16px;font-weight:700;padding:4px}.vimp button.on{background:#ffd21a;color:#000;border-color:#ffd21a}@media(max-width:480px){.vimp{flex-direction:column;align-items:stretch;gap:3px}.vimp span{flex:none}}
+.nomap #map{display:none}#touch button{zoom:var(--tz,1)}.manc #pad{left:auto;right:0}.manc #bGas{right:auto;left:16px}.manc #bDrift{right:auto;left:132px}.manc #bItem{right:auto;left:106px}.manc #bBrake{right:auto;left:20px}
+.cer #end{background:none;place-items:center end}.cer #end>div{width:min(330px,42vw);background:#000b;margin-right:10px;animation:cer .5s 4.6s both}.cer #end h2{font-size:27px}.cer #end li{font-size:16px;padding:0 6px}@keyframes cer{from{opacity:0;translate:60px}}@media(orientation:portrait){.cer #end{place-items:end center}.cer #end>div{width:94vw;margin:0}}
 #avv{position:fixed;left:50%;translate:-50%;bottom:14px;z-index:6;background:var(--osso);color:#000;font-weight:700;padding:9px 16px;max-width:90vw;text-align:center}
 #fs2{position:absolute;right:10px;top:64px;width:46px;height:46px;background:#000b;pointer-events:auto;display:grid;place-items:center;padding:0}.scr #hud #fs2{visibility:visible}
 #slot{width:88px!important;height:88px!important;border-width:3px!important}#slot2{left:calc(50% + 52px)!important;top:10px!important;width:62px!important;height:62px!important;border:2px solid var(--osso)!important}#slot2::before{content:"dopo";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}#mon{left:calc(50% - 54px)!important}
 @media(max-height:480px){#slot{width:72px!important;height:72px!important}#slot2{left:calc(50% + 44px)!important;width:54px!important;height:54px!important}#mon{left:calc(50% - 46px)!important}}
 .rq s.due{right:84px;width:48px;height:48px}
 #nov{position:fixed;left:50%;translate:-50%;top:0;z-index:5;background:var(--sangue);color:#fff;font-weight:700;padding:10px 18px;min-height:44px}
-#qr img{width:min(230px,34vh);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:110px;border-width:5px}</style>
-<script>window.VERSIONE='v1a303592'</script><script src="./collegamento.js?v=v1a303592"></script>
+#qr img{width:min(420px,56vh,86vw);image-rendering:pixelated;border:10px solid #fff;margin:6px 0}#oDentro:not(.sch) #qr img{width:min(300px,44vh,80vw);border-width:9px}</style>
+<script>window.VERSIONE='v1430b3e4'</script><script src="./collegamento.js?v=v1430b3e4"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
  <div class="tit"><h1>Dada Kart</h1><p class="sub" id="stat"></p><button class="go sec" id="cont" hidden></button></div>
  <div id="scelta"><div id="who"></div><div id="griglia"></div></div>
  <div class="foot"><p id="help"></p><p class="solo-lob" id="lobT"></p>
-  <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><span hidden><select id="coppa"></select><select id="pista"></select><select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select><select id="bot"><option value="0">Misti</option><option value="1">Facili</option><option value="2">Normali</option><option value="3">Difficili</option><option value="4">Bastardi</option></select></span><label>Gas <select id="gasA"><option value="0">Mano</option><option value="1">Auto</option></select></label></div>
-  <div class="mus"><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button><button class="testo" id="musO">Spegni</button><button class="testo" id="fs">Tutto schermo</button></div>
+  <div class="opz"><label>Nome <input id="nick" maxlength="14" autocomplete="off" placeholder="il tuo"></label><span hidden><select id="coppa"></select><select id="pista"></select><select id="cc"><option value="0">50</option><option value="1">100</option><option value="2">150</option><option value="3">200</option></select><select id="bot"><option value="0">Misti</option><option value="1">Facili</option><option value="2">Normali</option><option value="3">Difficili</option><option value="4">Bastardi</option></select><select id="gasA"><option value="0">Mano</option><option value="1">Auto</option></select></span></div>
+  <div class="mus"><button class="testo" id="gImp">Impostazioni</button><label class="testo">Musica: <span id="musN">quella del gioco</span><input type="file" id="musF" accept="audio/*" multiple></label><button class="testo" id="musX" hidden>Togli</button><button class="testo" id="musO">Spegni</button><button class="testo" id="fs">Tutto schermo</button></div>
   <div class="bot"><button class="go sec" id="gTorneo">Gioca da solo</button><button class="go" id="gOnline">Online</button><button class="go sec solo-lob" id="gEsci">Esci</button><button class="go solo-lob" id="gPronto">Pronto</button></div></div>
 </div>
 <div id="carico" hidden></div><div id="monta" hidden><div><h2>Scegli la gara</h2><div id="mGara"></div><div class="row"><button class="go" id="mVia">Via</button><button class="go sec" id="mNo">Indietro</button></div></div></div><button class="go" id="padP" hidden>Pronto</button>
@@ -136,6 +140,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
  <p id="oMsg"></p>
  <div class="row inv"><button class="testo" id="oInv" hidden>Copia invito</button><button class="testo" id="oChiudi">Chiudi</button><a class="osm" href="https://www.openstreetmap.org/copyright">Piante: © OpenStreetMap contributors</a></div>
 </div></div>
+<div id="imp" hidden><div><h2>Impostazioni</h2><div id="impL"></div><button class="go" id="impX">Fatto</button></div></div>
 <div id="guasto" hidden><div><h2>Si è rotto qualcosa</h2><p>La gara è salvata: ricarica e riprendi da dove eri.</p><p id="gTxt"></p><button class="go" id="gRic">Ricarica</button></div></div>
 <div id="viste" hidden></div><div id="titolo" hidden></div><div id="padT"></div>
 <div id="load">Dada sta arrivando</div>
@@ -146,11 +151,11 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
  <div id="pos" class="big"></div><div id="msg" class="big"></div><div id="toast"></div><div id="zona"></div>
  <div id="touch" hidden><div id="pad"><div id="knob"></div></div>
   <button id="bBrake">FRENO</button><button id="bItem" aria-label="Usa oggetto"></button><button id="bDrift">DERAPA<small>+ gas</small></button><button id="bGas">GAS</button></div>
- <div id="card" hidden><canvas id="bigmap" width="624" height="624"></canvas><div><h2 id="cT"></h2><p>Segui le <em>frecce rosse</em>: stanno sempre sul lato esterno della curva.</p><p>Al bivio col cartello rosso si va <em>contromano</em>: <span id="cB"></span>. Più corta, ma con le macchine in faccia.</p><p>Gas quando compare il <em>2</em>: partenza col turbo.</p></div></div>
+ <div id="card" hidden><canvas id="bigmap" width="624" height="624"></canvas><div><h2 id="cT"></h2><p>Segui le <em>frecce rosse</em>: stanno sempre sul lato esterno della curva.</p><p>Al bivio col cartello rosso c’è la scorciatoia, <em id="cB"></em>: <span id="cD"></span>.</p><p>Gas quando compare il <em>2</em>: partenza col turbo.</p></div></div>
  <button id="fs2" aria-label="Tutto schermo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button><button id="pause" aria-label="Pausa">II</button>
 </div>
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v1a303592"></script>
+<script type="module" src="./app.js?v=v1430b3e4"></script>
 </body></html>
