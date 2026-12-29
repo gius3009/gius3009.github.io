@@ -18,8 +18,17 @@ const VT=BASE+'voti/',VOTI=new Map();let onV=()=>{};
 // voti delle piste: ognuno lascia il suo sul centralino (resta anche dopo) e ne tiene copia
 const segnaV=(k,v,q)=>{if(!/^[a-z0-9-]{2,30}\/[a-z0-9]{4,20}$/.test(k)||v!==1&&v!==-1)return;const o=VOTI.get(k);if(o&&o.q>=q)return;VOTI.set(k,{v,q});try{localStorage['dadakart.voti']=JSON.stringify([...VOTI].slice(-600))}catch{}onV()};try{for(const[k,o]of JSON.parse(localStorage['dadakart.voti']||'[]'))if(o)segnaV(k,o.v,+o.q||0)}catch{}
 window.dadaVoti={vota(p,id,v){const k=p+'/'+id,q=Date.now();segnaV(k,v,q);for(const c of cen)c.manda(VT+k,JSON.stringify({v,q}),true)},conta(p){let a=0,b=0;for(const[k,o]of VOTI)if(k.startsWith(p+'/'))o.v>0?a++:b++;return[a,b]},mio:(p,id)=>VOTI.get(p+'/'+id)?.v,on:f=>onV=f,rimanda(id){for(const[k,o]of VOTI)if(k.endsWith('/'+id))for(const c of cen)c.manda(VT+k,JSON.stringify(o),true)}};
+// tempi migliori delle piste: chiave pista.lunghezza/cilindrata/giocatore; resta il più basso, sul centralino e su ogni dispositivo
+const TT=BASE+'tempi/',TEMPI=new Map(),reK=/^[a-z0-9-]{2,30}\.\d{3,5}\/\d{2,3}\/[a-z0-9]{4,20}$/;let tS=0;
+const segnaT=(k,o)=>{if(!reK.test(k)||!o||!Number.isFinite(o.t)||o.t<40||o.t>1500||typeof o.n!='string'||!Number.isInteger(o.c)||o.c<0||o.c>99)return false;const v=TEMPI.get(k);if(v&&v.t<=o.t||!v&&TEMPI.size>4000)return false;TEMPI.set(k,{t:Math.round(o.t*1000)/1000,n:o.n.replace(/[<>&\p{Cc}]/gu,'').slice(0,16)||'Anonimo',c:o.c});clearTimeout(tS);tS=setTimeout(()=>{try{localStorage['dadakart.tempi']=JSON.stringify([...TEMPI])}catch{}},400);return true};
+try{for(const[k,o]of JSON.parse(localStorage['dadakart.tempi']||'[]'))segnaT(k,o)}catch{}
+const primi=(p,n=3)=>[...TEMPI].filter(([k])=>k.startsWith(p+'/')).map(([k,o])=>({...o,id:k.split('/')[2]})).sort((a,b)=>a.t-b.t).slice(0,n);
+window.dadaTempi={primi,segna(p,id,o){const k=p+'/'+id;if(!segnaT(k,o))return false;for(const c of cen)c.manda(TT+k,JSON.stringify(TEMPI.get(k)),true);return true},
+ // se il centralino si è dimenticato qualcosa glielo ridà chi ce l’ha
+ rimanda(){const g=new Set([...TEMPI.keys()].map(k=>k.split('/').slice(0,2).join('/')));for(const p of g)for(const o of primi(p))for(const c of cen)c.manda(TT+p+'/'+o.id,JSON.stringify({t:o.t,n:o.n,c:o.c}),true)}};
+setTimeout(()=>window.dadaTempi.rimanda(),25000);
 const manda=(t,o)=>{const s=JSON.stringify(o);for(const c of cen)c.manda(t,s)};
-function arriva(tema,m){if(tema.startsWith(VT)){if(m&&Number.isFinite(m.q)&&m.q<Date.now()+864e5)segnaV(tema.slice(VT.length),m.v,m.q);return}const s=stz.get(tema);if(s&&m&&typeof m.p=='string'&&m.p!=io)s.ricevi(m)}
+function arriva(tema,m){if(tema.startsWith(TT)){segnaT(tema.slice(TT.length),m);return}if(tema.startsWith(VT)){if(m&&Number.isFinite(m.q)&&m.q<Date.now()+864e5)segnaV(tema.slice(VT.length),m.v,m.q);return}const s=stz.get(tema);if(s&&m&&typeof m.p=='string'&&m.p!=io)s.ricevi(m)}
 function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let mia={},n=Date.now()%1e9,sporco=true,ult=0,ultD=0,lista=null,chiusa=false;
  const io_={peer:io,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:{},updatedAt:Date.now()};
  const Z={ricevi(m,dir){if(m.to&&m.to!=io||!/^[a-z0-9]{6,24}$/.test(m.p)||!P.has(m.p)&&P.size>=60&&!m.x)return;if(m.x){if(P.delete(m.p))lista=null;chiudi(m.p);return}if(m.s){segnale(m.p,m.s);return}if(!Number.isInteger(m.n)||!m.d||typeof m.d!='object')return;const v=P.get(m.p);if(v&&m.n<=v.n&&v.n-m.n<1e7)return;P.set(m.p,{n:m.n,t:Date.now(),o:Object.freeze({peer:m.p,by:null,isMe:false,sameTab:false,kind:'viewer',guest:true,presence:Object.freeze(m.d),updatedAt:Date.now()})});lista=null;if(!v){sporco=true;ult=0;if(diretto)collega(m.p)}}};
@@ -37,7 +46,7 @@ function Stanza(nome,diretto){const tema=BASE+nome,P=new Map(),L=new Map();let m
   if((sporco&&o-ult>=(diretto?70:600))||o-ult>(tutti?2500:1800)){ult=o;sporco=false;const s=mk();for(const c of cen)c.manda(tema,s);if(!tutti)for(const d of ap)try{d.send(s)}catch{}}},16);
  const addio=()=>{if(chiusa)return;chiusa=true;clearInterval(iv);manda(tema,{p:io,x:1});for(const p of[...L.keys()])chiudi(p);stz.delete(tema);for(const c of cen)c.via(tema)};addEventListener('pagehide',()=>manda(tema,{p:io,x:1}));
  return{name:nome,async presence(p){const q={...mia,...p};for(const k in q)if(q[k]===null||q[k]===undefined)delete q[k];mia=q;io_.presence=mia;io_.updatedAt=Date.now();sporco=true;lista=null},peers(){return lista??=[io_,...[...P.values()].map(v=>v.o)]},onPeers:()=>()=>{},connected:()=>su()||[...L.values()].some(l=>l.dc?.readyState=='open'),onConnection(f){cc.add(f);return()=>cc.delete(f)},emit:async()=>{},on:()=>()=>{},async leave(){addio()},diretti:()=>[...L.values()].filter(l=>l.dc?.readyState=='open').length}}
-for(const c of cen)c.iscr(VT+'#');const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
+for(const c of cen){c.iscr(VT+'#');c.iscr(TT+'#')}const lobby=Stanza('ingresso',false);lobby.join=async nome=>Stanza(nome,true);
 const pronta=new Promise(r=>{const t=Date.now(),k=setInterval(()=>{if(su()){clearInterval(k);r(lobby)}else if(Date.now()-t>25000){clearInterval(k);r(null)}},100)});
 window.claude={use:async n=>n=='room'?pronta:null};window.SITO=true;window.dadaVia=()=>{for(const t of stz.keys())manda(t,{p:io,x:1})};
 })();

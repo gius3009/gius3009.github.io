@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #pause{position:absolute;right:10px;top:10px;width:46px;height:46px;background:#000b;pointer-events:auto;font-weight:700}
 #card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;background:#000c;padding:12px}
 #card canvas{height:min(88vh,560px);max-width:56vw;object-fit:contain}
-#card div{max-width:300px}#card h2{margin:0 0 8px;font:700 38px/1 UnifrakturCook,Georgia,serif}#card p{margin:0 0 8px}#card em{font-style:normal;color:#ff4450;font-weight:700}
+#card>div{max-width:320px}#rec{position:fixed;right:5vw;bottom:9vh;z-index:3;width:min(300px,42vw);background:#000b;padding:10px 12px;pointer-events:none}#card #rec{position:static;width:auto;background:none;padding:0;margin:0 0 10px}#rec h3{margin:0 0 6px;font-size:17px;font-weight:600;color:#ffd21a}#rec ol{list-style:none;margin:0;padding:0;counter-reset:q}#rec li{display:flex;align-items:center;gap:8px;height:34px;counter-increment:q;font-size:19px}#rec li:before{content:counter(q);width:16px;font-weight:700;color:#b9bcc4}#rec li:first-child:before{color:#ffd21a}#rec u{width:30px;height:30px;flex:none;background:#1a1b1e url(./volti.webp) 0 0/700% 400%}#rec .vuoto u{visibility:hidden}#rec span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rec b{font-variant-numeric:tabular-nums}#rec .vuoto{color:#b9bcc4}#rec .vuoto span{white-space:normal;font-size:16px;line-height:1.1}#card h2{margin:0 0 8px;font:700 38px/1 UnifrakturCook,Georgia,serif}#card p{margin:0 0 8px}#card em{font-style:normal;color:#ff4450;font-weight:700}
 #splat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
 #touch{position:absolute;inset:0}
 #pad{position:absolute;left:0;top:25%;bottom:0;width:46%;pointer-events:auto}
@@ -163,7 +163,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 .tipo .w1,#griglia .w1::after{background:#7fd6ff}.tipo .w2,#griglia .w2::after{background:#7dea8c}.tipo .w3,#griglia .w3::after{background:#ffe04a}.tipo .w4,#griglia .w4::after{background:#ff9a3a}.tipo .w5,#griglia .w5::after{background:#ff5a5a}#griglia button{position:relative}#griglia button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px}
 @media(max-height:480px){.tipo{font-size:13px;margin-top:3px}.st{font-size:14px!important;gap:3px 7px!important}#slot{width:58px!important;height:58px!important}#slot2{left:calc(50% + 35px)!important;width:42px!important;height:42px!important}}
 </style>
-<script>window.VERSIONE='va273eb9a'</script><script src="./collegamento.js?v=va273eb9a"></script>
+<script>window.VERSIONE='v1b5e1db4'</script><script src="./collegamento.js?v=v1b5e1db4"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js":"sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -203,6 +203,6 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 </div>
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
-<div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=va273eb9a"></script>
+<div id="rec" hidden><h3 id="recC"></h3><ol id="recL"></ol></div><div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
+<script type="module" src="./app.js?v=v1b5e1db4"></script>
 </body></html>
