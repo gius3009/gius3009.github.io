@@ -155,13 +155,15 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 /* roulette e scritte: più piccole, si vede la pista sotto */
 @keyframes velo_{to{opacity:.4}}.jp{zoom:.66;animation:jin .55s cubic-bezier(.25,1.8,.5,1),jhue 1.4s linear infinite,velo_ .25s .5s forwards!important}.jp.mini{zoom:.74}.ob{zoom:.8;animation:jin .45s cubic-bezier(.25,1.8,.5,1),velo_ .25s .5s forwards!important}.jp.via,.ob.via{animation:none!important;opacity:0!important}.jp .raggi{opacity:.5}
 #slot{width:72px!important;height:72px!important}#slot2{left:calc(50% + 43px)!important;width:50px!important;height:50px!important}#toast{font-size:20px}#toast.col,.rq>u{font-size:clamp(20px,3.8vh,31px)!important}#msg{font-size:clamp(34px,10.5vh,86px)}
+/* slot machine dell’oggetto */
+.ruo{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#0009}.ruo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 11px 9px -5px #000d,inset 0 -11px 9px -5px #000d}.rul{position:absolute;left:0;right:0;top:0;height:2500%;display:flex;flex-direction:column;will-change:transform}.rul span{flex:1 1 0;min-height:0;display:block;padding:8%;background:radial-gradient(circle at 50% 45%,#fff9,var(--t) 64%)}.rul svg{width:100%;height:100%;display:block}
 /* carta del pilota */
 .st{grid-template-columns:auto auto auto auto!important;justify-content:center;gap:5px 9px!important;font-size:16px!important}.st span{text-align:right}.st u{display:flex!important;gap:2px;height:10px!important;background:none!important}.st u::before{display:none!important}.st s{width:15px;height:10px;background:#aaa89d;text-decoration:none}.st s.on{background:#b3121d}
 .tipo{margin:6px 0 1px;font:500 15px/1.2 "Barlow Condensed",Arial;color:#222}.tipo strong{padding:1px 8px;color:#000;font-weight:800}
 .tipo .w1,#griglia .w1::after{background:#7fd6ff}.tipo .w2,#griglia .w2::after{background:#7dea8c}.tipo .w3,#griglia .w3::after{background:#ffe04a}.tipo .w4,#griglia .w4::after{background:#ff9a3a}.tipo .w5,#griglia .w5::after{background:#ff5a5a}#griglia button{position:relative}#griglia button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px}
 @media(max-height:480px){.tipo{font-size:13px;margin-top:3px}.st{font-size:14px!important;gap:3px 7px!important}#slot{width:58px!important;height:58px!important}#slot2{left:calc(50% + 35px)!important;width:42px!important;height:42px!important}}
 </style>
-<script>window.VERSIONE='vd7aa2ed0'</script><script src="./collegamento.js?v=vd7aa2ed0"></script>
+<script>window.VERSIONE='vd09fbf26'</script><script src="./collegamento.js?v=vd09fbf26"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js":"sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js":"sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script></head><body>
 <canvas id="c"></canvas><div id="velo"></div>
 <div id="menu">
@@ -202,5 +204,5 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=vd7aa2ed0"></script>
+<script type="module" src="./app.js?v=vd09fbf26"></script>
 </body></html>
