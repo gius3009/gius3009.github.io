@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ysb/ifWCRKxtKwduABtW6sNSoY+R4Bug7i+yj9TWsa8=' 'sha256-Jmq6nijQT58falyunilLND4phlxiQcNrAq9fUxmwVK4=' 'sha256-wFhp3E66YDeEVMmMrwn7zuTzj6zlFHIz90pPWpFrYsI=' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'none'; frame-src https://dada-kart.firebaseapp.com; connect-src 'self' blob: data: wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ysb/ifWCRKxtKwduABtW6sNSoY+R4Bug7i+yj9TWsa8=' 'sha256-7pgF2vPMhlrecbf8U18OjJP4GqN5ODQKPcDIlBNmmZQ=' 'sha256-wFhp3E66YDeEVMmMrwn7zuTzj6zlFHIz90pPWpFrYsI=' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'none'; frame-src https://dada-kart.firebaseapp.com; connect-src 'self' blob: data: wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dada Kart</title>
 <meta name="claude:search" content="Dada Kart: gioco 3D di corse con i kart ambientato in una Bari notturna, nera e piovosa, da soli, online fino a 10, o su uno schermo grande con i telefoni come joystick. Si sceglie uno dei 26 piloti e si corrono tornei in coppe da 4 gare con derapate, turbo, scorciatoia contromano e oggetti baresi, da tastiera o touch. Kart racing game.">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -219,7 +219,7 @@ body:not(.pad) #menu{background:linear-gradient(0deg,#000d 0,#000a 45%,#0004 70%
 @media(orientation:portrait) and (max-width:760px){.misLiv,.misG{grid-template-columns:repeat(2,minmax(0,1fr))}.livF{height:112px}.misI,.misC.boss .misI{height:92px}}
 .livF u.fig,.misC.boss .misI u.fig{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important;aspect-ratio:1.35;right:0;bottom:0}
 </style>
-<script>window.VERSIONE='v1685eb4b'</script><script>(function(){var t0=Date.now(),e='',fatto=false;
+<script>window.VERSIONE='v914b6b9e'</script><script>(function(){var t0=Date.now(),e='',fatto=false;
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i)||0;return this[i<0?this.length+i:i]},configurable:true,writable:true});
 function mostra(x){if(fatto||window.dadaPronto)return;var l=document.getElementById('load');if(!l)return;fatto=true;
 l.textContent='';l.style.cssText+=';flex-direction:column;text-align:center;padding:24px;box-sizing:border-box;font-size:20px;line-height:1.4';var p=document.createElement('p');p.textContent='Dada non riesce ad arrivare.';var q=document.createElement('p');q.style.fontSize='16px';var m=/OS (\d+)_(\d+)/.exec(navigator.userAgent);
@@ -228,7 +228,7 @@ var d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.7;wor
 var b=document.createElement('button');b.className='go';b.textContent='Riprova';b.onclick=function(){location.reload()};l.append(p,q,b,d)}
 addEventListener('error',function(v){var s=v.target&&v.target.src;e=e||(s?'non carica '+s.split('/').pop():String(v.message||v.type).slice(0,160));if(!window.dadaPronto)setTimeout(mostra,1500)},true);
 addEventListener('unhandledrejection',function(v){e=e||String(v.reason&&v.reason.message||v.reason).slice(0,160)});
-setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v1685eb4b"></script>
+setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v914b6b9e"></script>
 </head><body>
 <canvas id="c"></canvas><div id="velo"></div><div id="perf" hidden></div>
 <div id="menu">
@@ -269,5 +269,5 @@ setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v1685eb4b"
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><p id="endP" hidden></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="rec"><h3 id="recC"></h3><ol id="recL"></ol></div><div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app.js?v=v1685eb4b"></script>
+<script type="module" src="./app.js?v=v914b6b9e"></script>
 </body></html>

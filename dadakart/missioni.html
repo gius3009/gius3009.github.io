@@ -228,7 +228,7 @@ var d=document.createElement('p');d.style.cssText='font-size:13px;opacity:.7;wor
 var b=document.createElement('button');b.className='go';b.textContent='Riprova';b.onclick=function(){location.reload()};l.append(p,q,b,d)}
 addEventListener('error',function(v){var s=v.target&&v.target.src;e=e||(s?'non carica '+s.split('/').pop():String(v.message||v.type).slice(0,160));if(!window.dadaPronto)setTimeout(mostra,1500)},true);
 addEventListener('unhandledrejection',function(v){e=e||String(v.reason&&v.reason.message||v.reason).slice(0,160)});
-setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v1685eb4b"></script>
+setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v914b6b9e"></script>
 </head><body>
 <canvas id="c"></canvas><div id="velo"></div><div id="perf" hidden></div>
 <div id="menu">
@@ -269,5 +269,5 @@ setTimeout(mostra,45000)})()</script><script src="./collegamento.js?v=v1685eb4b"
 <div id="end" hidden><div><h2 id="endT"></h2><ol id="rank"></ol><p id="endS"></p><p id="endP" hidden></p><div class="row" id="endB"></div></div></div>
 <div id="rot">Gira il telefono in orizzontale: si guida meglio</div>
 <div id="rec"><h3 id="recC"></h3><ol id="recL"></ol></div><div id="avv" hidden></div><div id="voto" hidden><b id="vT"></b><button class="go" id="vSi">Bella</button><button class="go" id="vNo">Fa schifo</button></div><button id="nov" hidden>Novità pronte: premi per aggiornare</button><noscript>Per giocare serve JavaScript.</noscript>
-<script type="module" src="./app-missioni.js?v=v1685eb4b"></script>
+<script type="module" src="./app-missioni.js?v=v914b6b9e"></script>
 </body></html>
